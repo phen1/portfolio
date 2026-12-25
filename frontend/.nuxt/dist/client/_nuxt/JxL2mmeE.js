@@ -1,0 +1,1 @@
+import{c as t}from"./DwVAoOxK.js";const o=t("arrow-left",[["path",{d:"m12 19-7-7 7-7",key:"1l729n"}],["path",{d:"M19 12H5",key:"x3x0zl"}]]);const r=t("chevron-left",[["path",{d:"m15 18-6-6 6-6",key:"1wnfg3"}]]);const h=t("chevron-right",[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]]);export{o as A,r as C,h as a};

@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #07080d;
+    --color-bg-elevated: #0d111d;
+    --color-ink-primary: #f3f5f9;
+    --color-ink-secondary: #9ba3b8;
+    --color-accent: #38bdf8;
+    --color-accent-warm: #e5b567;
+  }
+
+  html {
+    background-color: #07080d;
+    color: #f3f5f9;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #07080d;
+    color: #f3f5f9;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-spacing {
+    @apply py-24 sm:py-28 lg:py-36;
+  }
+
+  .glass-surface {
+    background: linear-gradient(155deg, rgba(19, 24, 39, 0.78) 0%, rgba(10, 13, 22, 0.66) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 64px -28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-surface-hover {
+    @apply glass-surface transition-all duration-300;
+  }
+
+  .glass-surface-hover:hover {
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow: 0 28px 72px -26px rgba(0, 0, 0, 0.85), 0 0 36px -14px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(125deg, #f8fafc 0%, #7dd3fc 42%, #38bdf8 70%, #e5b567 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-cyanlux-400/25 bg-cyanlux-400/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-cyanlux-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-cyanlux-400 via-cyanlux-500 to-sky-400 px-6 py-3.5 text-sm font-semibold text-obsidian-950 shadow-glow-cyan transition-all duration-300 hover:scale-[1.02] hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanlux-300 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-900 active:scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-slate-100 backdrop-blur-md transition-all duration-300 hover:border-cyanlux-400/50 hover:bg-cyanlux-400/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanlux-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-900;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors duration-200 hover:border-white/10 hover:bg-white/[0.04] hover:text-white;
+  }
+
+  .editorial-prose {
+    @apply prose prose-invert max-w-none prose-p:leading-relaxed prose-p:text-slate-300 prose-strong:text-slate-100 prose-headings:font-display prose-headings:text-white prose-a:text-cyanlux-300 hover:prose-a:text-cyanlux-400 prose-ul:text-slate-300 prose-li:marker:text-cyanlux-400;
+  }
+}
+
+/* Smooth page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Perspective tilt container */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle ambient orbital keyframes for reduced-motion-safe fallbacks */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .tilt-card {
+    transform: none !important;
+  }
+}
